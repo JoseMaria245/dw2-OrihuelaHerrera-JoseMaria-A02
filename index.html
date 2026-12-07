@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d20">
+  <title>Aventura Pixel — Crónicas del Bosque</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="datos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Aventura Pixel, inicio"><span class="brand-mark">✦</span><span>AVENTURA<span class="brand-accent"> PIXEL</span><small>CRÓNICAS DEL BOSQUE</small></span></a>
+      <nav aria-label="Navegación principal"><a href="#misiones">Misiones</a><a href="#tienda">Tienda</a><a href="#inventario">Inventario</a><a href="#panel-datos">Panel de datos</a></nav>
+      <button class="button button-quiet reset-button" id="resetButton">↻ Reiniciar</button>
+    </header>
+
+    <main id="inicio">
+      <section class="hero panel">
+        <div class="hero-copy"><span class="eyebrow"><i></i> TU AVENTURA COMIENZA AQUÍ</span><h1>Un mundo por<br><span>descubrir.</span></h1><p>Explora el Bosque de Cristal, cumple misiones y conviértete en una leyenda pixel.</p><div class="hero-actions"><a class="button button-primary" href="#misiones">Explorar misiones <b>↗</b></a><span class="online"><i></i> Progreso guardado automáticamente</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="pixel-tree tree-one">♠</div><div class="pixel-tree tree-two">♠</div><div class="hero-sprite">🧙🏻‍♀️</div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div><div class="art-caption">BOSQUE DE CRISTAL <span>▸ ZONA 01</span></div></div>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Resumen del jugador">
+        <article class="panel player-panel"><div class="section-title"><div><span class="eyebrow">TU PERFIL</span><h2>Héroe</h2></div><span class="badge"><i></i> EN LÍNEA</span></div><div class="player-summary"><div class="avatar" id="avatar">🧙🏻‍♀️</div><div><h3 id="playerName">Aventurero</h3><span class="muted" id="playerTitle">Explorador novato</span></div><button class="icon-button" id="editNameButton" aria-label="Cambiar nombre" title="Cambiar nombre">✎</button></div><div class="level-row"><span>NIVEL <b id="playerLevel">1</b></span><span><b id="xpText">0</b> / <span id="xpRequired">100</span> XP</span></div><div class="progress-track"><div id="xpBar" class="progress-fill"></div></div><div class="stats-row"><div><span>◈</span><b id="coinCount">0</b><small>MONEDAS</small></div><div><span>✦</span><b id="questCount">0</b><small>MISIONES</small></div><div><span>▣</span><b id="itemCount">0</b><small>OBJETOS</small></div></div></article>
+        <article class="panel welcome-panel"><span class="eyebrow">REGISTRO DE AVENTURERO</span><h2>Prepara tu<br><span>leyenda.</span></h2><p>Tu viaje se guarda en este dispositivo. Completa desafíos para ganar experiencia, monedas y objetos únicos.</p><div class="quick-stats"><div><b id="statCompleted">0</b><small>MISIONES</small></div><div><b id="statPurchased">0</b><small>COMPRAS</small></div><div><b id="statCoinsEarned">0</b><small>◈ GANADAS</small></div><div><b id="statRewards">0</b><small>PREMIOS</small></div></div><div class="welcome-footer"><span>✦ <b id="welcomeQuests">3</b> misiones disponibles</span><span>⌁ Datos guardados localmente</span></div></article>
+      </section>
+
+      <section class="content-section" id="misiones"><div class="section-heading"><div><span class="eyebrow">PON A PRUEBA TUS CONOCIMIENTOS</span><h2>Quiz de cultura general <span class="heading-count" id="missionHeadingCount">04</span></h2></div><p>Completa la ronda para descubrir cuatro preguntas nuevas.</p></div><div class="quiz-toolbar"><div class="quiz-round"><span class="quiz-round-icon">✦</span><span><small>RONDA</small><b id="quizRoundNumber">1</b></span></div><div class="quiz-progress"><div class="quiz-progress-copy"><span>Tu progreso</span><b id="quizRoundProgress">0 / 4</b></div><div class="quiz-progress-track"><i id="quizProgressBar"></i></div></div><div class="quiz-reward-pill"><span>RECOMPENSA POR ACIERTO</span><b>◈ 25 <i>·</i> ✦ 30 XP <i>·</i> 🧪</b></div></div><div class="mission-grid" id="missionList"></div></section>
+
+      <section class="content-section" id="tienda"><div class="section-heading"><div><span class="eyebrow">EQUÍPATE PARA LA AVENTURA</span><h2>Mercado del viajero</h2></div><label class="select-wrap"><span class="sr-only">Filtrar objetos por categoría</span><select id="categoryFilter"><option value="todas">Todas las categorías</option><option value="arma">Armas</option><option value="pocion">Pociones</option><option value="material">Materiales</option><option value="accesorio">Accesorios</option><option value="comida">Comida</option></select></label></div><div class="item-grid" id="shopList"></div></section>
+
+      <section class="content-section" id="inventario"><div class="section-heading"><div><span class="eyebrow">LO QUE HAS REUNIDO</span><h2>Tu inventario</h2></div><div class="inventory-value">Valor total <b>◈ <span id="inventoryValue">0</span></b></div></div><div class="item-grid" id="inventoryList"></div></section>
+
+      <section class="content-section data-section" id="panel-datos"><div class="section-heading"><div><span class="eyebrow">DEMOSTRACIÓN ACADÉMICA · JAVASCRIPT + JSON</span><h2>Panel de datos</h2></div><button class="button button-secondary" id="refreshDataButton">Actualizar datos ↻</button></div><p class="data-intro">Explora cómo se modelan los objetos con arrays y métodos, y cómo se serializa el estado del juego para guardarlo en <code>localStorage</code>.</p><div class="data-grid"><article class="data-card"><div class="data-card-heading"><h3>① Array original <small>objetosJuego · 8 objetos</small></h3><span class="method-tag">FUENTE</span></div><pre id="originalData" class="code-view"></pre></article><article class="data-card"><div class="data-card-heading"><h3>② filter() <small>Objetos disponibles</small></h3><span class="method-tag">FILTER</span></div><pre id="filterData" class="code-view"></pre></article><article class="data-card"><div class="data-card-heading"><h3>③ map() <small>Resumen para mostrar</small></h3><span class="method-tag">MAP</span></div><pre id="mapData" class="code-view"></pre></article><article class="data-card"><div class="data-card-heading"><h3>④ reduce() <small>Valor del inventario</small></h3><span class="method-tag">REDUCE</span></div><div class="reduce-result"><strong id="reduceValue">0</strong><span>monedas de valor</span></div><pre id="reduceData" class="code-view short-code"></pre></article><article class="data-card data-card-wide"><div class="data-card-heading"><h3>⑤ JSON en localStorage <small>aventuraPixel_guardado</small></h3><span class="method-tag">STRINGIFY · PARSE</span></div><pre id="storageData" class="code-view storage-view"></pre></article></div><div class="data-flow"><span>Objeto JavaScript</span><b>→ JSON.stringify()</b><span>localStorage.setItem()</span><b>→ getItem()</b><span>JSON.parse()</span></div></section>
+    </main>
+    <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">✦</span><span>AVENTURA<span class="brand-accent"> PIXEL</span><small>HECHO PARA EXPLORADORES</small></span></a><span>Una pequeña aventura, un gran comienzo. <b>✦</b></span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
